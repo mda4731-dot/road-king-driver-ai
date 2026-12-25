@@ -1,1 +1,223 @@
 index.html
+
+<!DOCTYPE html>
+<html lang="hi">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Road King Driver 786 AI Studio</title>
+
+<style>
+* {
+  box-sizing: border-box;
+}
+body {
+  margin: 0;
+  font-family: Arial, sans-serif;
+  background: #10131b;
+  color: white;
+}
+header {
+  text-align: center;
+  padding: 25px 15px;
+  background: linear-gradient(135deg, #ff7b00, #e52222);
+}
+header h1 {
+  margin: 0;
+  font-size: 27px;
+}
+header p {
+  margin-bottom: 0;
+}
+.container {
+  max-width: 650px;
+  margin: auto;
+  padding: 20px;
+}
+.card {
+  background: #1c2230;
+  padding: 20px;
+  border-radius: 15px;
+  margin-bottom: 20px;
+}
+h2 {
+  color: #ff9b35;
+}
+label {
+  display: block;
+  margin-top: 15px;
+  margin-bottom: 8px;
+}
+input, select, textarea {
+  width: 100%;
+  padding: 13px;
+  border-radius: 8px;
+  border: 1px solid #444b5a;
+  background: #10131b;
+  color: white;
+  font-size: 16px;
+}
+button {
+  width: 100%;
+  margin-top: 20px;
+  padding: 15px;
+  background: #ff7b00;
+  border: none;
+  border-radius: 10px;
+  color: white;
+  font-weight: bold;
+  font-size: 17px;
+}
+button:hover {
+  background: #e45e00;
+}
+.result {
+  white-space: pre-wrap;
+  line-height: 1.7;
+  background: #10131b;
+  padding: 15px;
+  border-radius: 8px;
+  overflow-wrap: anywhere;
+}
+.small {
+  color: #bbb;
+  font-size: 13px;
+  text-align: center;
+}
+</style>
+</head>
+
+<body>
+
+<header>
+  <h1>🚛 ROAD KING DRIVER 786</h1>
+  <p>Free YouTube Creator AI Studio</p>
+</header>
+
+<div class="container">
+
+<div class="card">
+<h2>🎬 YouTube Video Helper</h2>
+
+<label>वीडियो का विषय लिखें</label>
+<input id="topic" placeholder="जैसे: Truck Driving in Indian Highway">
+
+<label>वीडियो का प्रकार</label>
+<select id="type">
+<option>Truck Driving Vlog</option>
+<option>Indian Highway Journey</option>
+<option>Truck Life</option>
+<option>Driving Shorts</option>
+<option>Road Trip</option>
+</select>
+
+<label>भाषा</label>
+<select id="language">
+<option>Hindi</option>
+<option>Hinglish</option>
+</select>
+
+<label>वीडियो की लंबाई</label>
+<select id="duration">
+<option>30 सेकंड Shorts</option>
+<option>1 मिनट Shorts</option>
+<option>5 मिनट वीडियो</option>
+<option>10 मिनट वीडियो</option>
+</select>
+
+<button onclick="generate()">🚀 Generate YouTube Content</button>
+</div>
+
+<div class="card">
+<h2>📋 आपका YouTube Content</h2>
+<div id="result" class="result">यहाँ आपका कंटेंट तैयार होगा।</div>
+<button onclick="copyText()">📄 Copy Content</button>
+</div>
+
+<div class="card">
+<h2>📸 Thumbnail Ideas</h2>
+<div id="thumb" class="result">
+वीडियो का विषय डालकर Generate दबाएँ।
+</div>
+</div>
+
+<p class="small">
+Road King Driver 786 | Creator Studio<br>
+यह टूल कंटेंट सुझाव बनाता है। वायरल होने की गारंटी नहीं है।
+</p>
+
+</div>
+
+<script>
+function generate() {
+  let topic = document.getElementById("topic").value.trim();
+  let type = document.getElementById("type").value;
+  let language = document.getElementById("language").value;
+  let duration = document.getElementById("duration").value;
+
+  if (!topic) {
+    alert("पहले वीडियो का विषय लिखें!");
+    return;
+  }
+
+  let hook = [
+    "दोस्तों, आज का सफर बहुत खास होने वाला है!",
+    "आज आपको दिखाने वाले हैं ट्रक ड्राइवर की असली जिंदगी!",
+    "ऐसा नजारा आपने शायद पहले नहीं देखा होगा!",
+    "सफर शुरू करने से पहले वीडियो को अंत तक जरूर देखना!"
+  ];
+
+  let opening = hook[Math.floor(Math.random() * hook.length)];
+
+  let title = topic + " 🚛 | " + type + " | Road King Driver 786";
+
+  let description =
+    "नमस्कार दोस्तों! स्वागत है Road King Driver 786 चैनल पर।\n\n" +
+    "आज के वीडियो में: " + topic + "\n\n" +
+    "अगर आपको Truck Driving, Highway Journey और Truck Life पसंद है तो वीडियो को Like करें और चैनल Subscribe करें।\n\n" +
+    "धन्यवाद दोस्तों! सुरक्षित यात्रा करें।";
+
+  let script =
+    opening + "\n\n" +
+    "आज हम लेकर आए हैं: " + topic + "\n\n" +
+    "यह सफर और वीडियो आपको कैसा लगा, कमेंट में जरूर बताना।\n\n" +
+    "वीडियो अच्छा लगे तो Like करें और Road King Driver 786 को Subscribe करें।";
+
+  let tags =
+    "#RoadKingDriver786 #TruckDriver #TruckLife #TruckDriving #IndianHighway #DrivingVlog #RoadTrip #HindiVlog #YouTubeShorts";
+
+  let content =
+    "🔥 YOUTUBE TITLE:\n" + title +
+    "\n\n📝 DESCRIPTION:\n" + description +
+    "\n\n🎤 VIDEO HOOK:\n" + opening +
+    "\n\n🎬 SCRIPT:\n" + script +
+    "\n\n🏷️ HASHTAGS:\n" + tags +
+    "\n\n📹 VIDEO TYPE:\n" + type +
+    "\n⏱️ DURATION:\n" + duration +
+    "\n🌐 LANGUAGE:\n" + language;
+
+  document.getElementById("result").innerText = content;
+
+  document.getElementById("thumb").innerText =
+    "Thumbnail Text Idea:\n\n" +
+    "🔥 " + topic.toUpperCase() +
+    "\n\n🚛 TRUCK DRIVER LIFE\n\n" +
+    "ROAD KING DRIVER 786\n\n" +
+    "Thumbnail में ट्रक की साफ HD फोटो, बड़ा टेक्स्ट और चमकीले रंग इस्तेमाल करें।";
+}
+
+function copyText() {
+  let text = document.getElementById("result").innerText;
+
+  if (navigator.clipboard && navigator.clipboard.writeText) {
+    navigator.clipboard.writeText(text)
+      .then(() => alert("Content Copy हो गया!"))
+      .catch(() => alert("Content को दबाकर मैन्युअल Copy करें।"));
+  } else {
+    alert("Content को दबाकर मैन्युअल Copy करें।");
+  }
+}
+</script>
+
+</body>
+</html>
